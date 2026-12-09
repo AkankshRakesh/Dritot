@@ -34,7 +34,7 @@ pipeline{
         stage('Run'){
             steps{
                 sh '''
-                    docker run -p 80:80 --name app ${IMAGE}
+                    docker run -p 3000:3000 --name app ${IMAGE}
                 '''
             }
         }
