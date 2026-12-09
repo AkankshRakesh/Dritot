@@ -4,6 +4,6 @@ WORKDIR /app
 
 COPY . .
 
-RUN npm install && npm run build
+RUN npm install
 
 CMD ["node", "app.js"]
