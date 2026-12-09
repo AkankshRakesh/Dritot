@@ -1,7 +1,7 @@
 pipeline{
     agent any
     environment{
-        IMAGE = "akankshrakesh/nodeNginx:latest"
+        IMAGE = "akankshrakesh/nodenginx:latest"
     }
 
     stages{
@@ -13,7 +13,7 @@ pipeline{
         stage("scan repo"){
             steps{
                 sh '''
-                    trivy fs --exit-code 1 --severity CRITICAL, HIGH .
+                    trivy fs --exit-code 1 --severity CRITICAL,HIGH .
                 '''
             }
         }
@@ -27,7 +27,7 @@ pipeline{
         stage('scan image'){
             steps{
                 sh '''
-                    trivy image --exit-code 1 --severity HIGH, CRITICAL ${IMAGE}
+                    trivy image --exit-code 1 --severity HIGH,CRITICAL ${IMAGE}
                 '''
             }
         }
