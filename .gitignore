@@ -1,0 +1,14 @@
+node_modules
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform.lock.hcl.backup
+.terraform.lock.hcl
+
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+
+.DS_Store
