@@ -34,7 +34,7 @@ pipeline{
         stage("Push"){
             steps{
                 withCredentials([
-                    usernameWithPassword(
+                    usernamePassword(
                         CredentialsId: "doc",
                         usernameVariable: "USER",
                         passwordVariable: "PASS"
