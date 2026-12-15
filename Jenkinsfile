@@ -31,6 +31,20 @@ pipeline{
                 '''
             }
         }
+        stage('Credential Test') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'doc',
+                        usernameVariable: 'U',
+                        passwordVariable: 'P'
+                    )
+                ]) {
+                    sh 'test -n "$U" && test -n "$P"'
+                    echo 'Credentials successfully loaded'
+                }
+            }
+        }
         stage("Push"){
             steps{
                 withCredentials([
@@ -41,7 +55,7 @@ pipeline{
                     )
                 ]){
                     sh '''
-                        echo $PASS | docker login -u $USER --password-stdin
+                        echo ${PASS} | docker login -u ${USER} --password-stdin
                         docker push ${IMAGE}
                     '''
                 }
