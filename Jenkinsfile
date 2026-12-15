@@ -35,7 +35,7 @@ pipeline{
             steps{
                 withCredentials([
                     usernamePassword(
-                        CredentialsId: "doc",
+                        credentialsId: "doc",
                         usernameVariable: "USER",
                         passwordVariable: "PASS"
                     )
