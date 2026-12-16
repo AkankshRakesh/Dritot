@@ -45,7 +45,7 @@ resource "aws_security_group" "sg" {
         protocol = "tcp"
         cidr_blocks = ["0.0.0.0/0"]
     }
-}
+}  
 
 resource "aws_instance" "ec2" {
     ami = "ami-053ba1bd74519b67b"
