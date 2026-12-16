@@ -50,7 +50,7 @@ resource "aws_security_group" "sg" {
 resource "aws_instance" "ec2" {
     ami = "ami-053ba1bd74519b67b"
     instance_type = "c7i-flex.large"
- 
+
     subnet_id = aws_subnet.subnet.id
     security_groups = [aws_security_group.sg.id]
     associate_public_ip_address = true
