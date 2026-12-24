@@ -13,5 +13,5 @@ pipeline{
                 docker run --name node akankshrakesh/nodeapp
             '''
         }
-    }
+    } 
 }
