@@ -4,7 +4,7 @@ pipeline{
     triggers {
         githubPush()
     }
-    
+
     stages{
         stage('checkout'){
             steps{
@@ -21,7 +21,7 @@ pipeline{
         stage('Docker run'){
             steps{
                 sh '''
-                    docker run --name nodev1 -d -p 3000:3000 akankshrakesh/nodeapp
+                    docker run --name nodeapp -d -p 3000:3000 akankshrakesh/nodeapp
                 '''
             }
         }
