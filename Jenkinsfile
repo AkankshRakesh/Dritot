@@ -1,15 +1,16 @@
 pipeline{
+    agent any
     stages{
         stage('checkout'){
             checkout scm
         }
         stage('Docker build'){
-            ssh '''
+            sh '''
                 docker build -t akankshrakesh/nodeapp .
             '''
         }
         stage('Docker run'){
-            ssh '''
+            sh '''
                 docker run --name node akankshrakesh/nodeapp
             '''
         }
