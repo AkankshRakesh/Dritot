@@ -9,14 +9,14 @@ pipeline{
         stage('Docker build'){
             steps{
                 sh '''
-                    docker build -t akankshrakesh/nodeapp .
+                    sudo docker build -t akankshrakesh/nodeapp .
                 '''
             }
         }
         stage('Docker run'){
             steps{
                 sh '''
-                    docker run --name node akankshrakesh/nodeapp
+                    sudo docker run --name node akankshrakesh/nodeapp
                 '''
             }
         }
