@@ -1,5 +1,8 @@
 pipeline{
     stages{
+        stage('checkout'){
+            checkout scm
+        }
         stage('Docker build'){
             ssh '''
                 docker build -t akankshrakesh/nodeapp .
