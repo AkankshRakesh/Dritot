@@ -16,7 +16,7 @@ pipeline{
         stage('Docker run'){
             steps{
                 sh '''
-                    docker run --name node:v1 akankshrakesh/nodeapp -p 3000:3000
+                    docker run --name nodev1 -p 3000:3000 akankshrakesh/nodeapp
                 '''
             }
         }
