@@ -19,8 +19,8 @@ pipeline{
         }
     }
 
-    post{
-        success { echo "Succesfull"}
-        failure { echo "Failed"}
-    }
+    // post{
+    //     success { echo "Succesfull"}
+    //     failure { echo "Failed"}
+    // }
 }
