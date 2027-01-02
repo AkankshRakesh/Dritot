@@ -2,11 +2,11 @@ pipeline{
     agent any
     triggers { githubPush() }
     stages{
-        // stage('checkout'){
-        //     steps{
-        //         checkout scm
-        //     }
-        // }
+        stage('checkout'){
+            steps{
+                checkout scm
+            }
+        }
         stage('build'){
             steps{
                 sh 'docker build -t app .'
@@ -19,8 +19,8 @@ pipeline{
         }
     }
 
-    // post{
-    //     success { echo "Succesfull"}
-    //     failure { echo "Failed"}
-    // }
+    post{
+        success { echo "Succesfull"}
+        failure { echo "Failed"}
+    }
 }
