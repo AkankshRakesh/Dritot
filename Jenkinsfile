@@ -14,7 +14,7 @@ pipeline{
         }
         stage('Run'){
             steps{
-                sh 'docker run -d -p 5001:5000 app'
+                sh 'docker run -d -p 5000:5000 app'
             }
         }
     }
